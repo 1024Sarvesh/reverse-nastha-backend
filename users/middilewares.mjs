@@ -28,8 +28,9 @@ const login = async (req, res) => {
   // ------------------------------------- first find unique email-------------------------------------------------
 
   const users = prisma.users.findUnique({
+  
     where: {
-      email: req.body.email,
+      email:req.body.email,
     },
   });
 
@@ -62,6 +63,53 @@ const login = async (req, res) => {
 };
 
 
+// --------------------------------- forget password sec-------------------------------------------
+
+const forgetpassword = async (req,res)=>{
+  const email = req.body.email
+  await prisma.users.findUnique({
+    where:{
+      email,
+    },
+  })
+
+  // -------------------------- user found sec----------------------
+
+  if(!users){
+    res.status(401).json({
+      error:"user not found"
+    })
+    return
+  }
+
+// ---------------------------- otp generate----------------------------
+
+  const otp = Math.floor(Math.random()*899999 +100000);
+  const StrOtp = `${otp}`
+
+  // ------------------------------------- update -----------------------------
+
+  await prisma.users.update({
+    where:{
+      id:users.id,
+    },
+    data:{
+      otp:StrOtp,
+      otpcreated_at:new Date(Date.now())
+    }
+  });
+   await sendOtpEmail(user.email, StrOtp);
+  res.json({ message: "OTP sent successfully Please Check Your Email" });
+
+}
+
+
+// ---------------------------------- reset password sec----------------------------------
+
+
+
+
+
 // --------------------------------------- export section ---------------------------------
 
-export { signup, login };
+export { signup, login ,forgetpassword};

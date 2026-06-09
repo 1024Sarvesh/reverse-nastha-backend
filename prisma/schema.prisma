@@ -13,4 +13,6 @@ model users{
     email String @unique
     password String 
     address String
+    otpcreated_at DateTime?
+    otp String?
 }

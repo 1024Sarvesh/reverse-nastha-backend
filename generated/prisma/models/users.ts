@@ -40,6 +40,8 @@ export type UsersMinAggregateOutputType = {
   email: string | null
   password: string | null
   address: string | null
+  otpcreated_at: Date | null
+  otp: string | null
 }
 
 export type UsersMaxAggregateOutputType = {
@@ -48,6 +50,8 @@ export type UsersMaxAggregateOutputType = {
   email: string | null
   password: string | null
   address: string | null
+  otpcreated_at: Date | null
+  otp: string | null
 }
 
 export type UsersCountAggregateOutputType = {
@@ -56,6 +60,8 @@ export type UsersCountAggregateOutputType = {
   email: number
   password: number
   address: number
+  otpcreated_at: number
+  otp: number
   _all: number
 }
 
@@ -74,6 +80,8 @@ export type UsersMinAggregateInputType = {
   email?: true
   password?: true
   address?: true
+  otpcreated_at?: true
+  otp?: true
 }
 
 export type UsersMaxAggregateInputType = {
@@ -82,6 +90,8 @@ export type UsersMaxAggregateInputType = {
   email?: true
   password?: true
   address?: true
+  otpcreated_at?: true
+  otp?: true
 }
 
 export type UsersCountAggregateInputType = {
@@ -90,6 +100,8 @@ export type UsersCountAggregateInputType = {
   email?: true
   password?: true
   address?: true
+  otpcreated_at?: true
+  otp?: true
   _all?: true
 }
 
@@ -185,6 +197,8 @@ export type UsersGroupByOutputType = {
   email: string
   password: string
   address: string
+  otpcreated_at: Date | null
+  otp: string | null
   _count: UsersCountAggregateOutputType | null
   _avg: UsersAvgAggregateOutputType | null
   _sum: UsersSumAggregateOutputType | null
@@ -216,6 +230,8 @@ export type usersWhereInput = {
   email?: Prisma.StringFilter<"users"> | string
   password?: Prisma.StringFilter<"users"> | string
   address?: Prisma.StringFilter<"users"> | string
+  otpcreated_at?: Prisma.DateTimeNullableFilter<"users"> | Date | string | null
+  otp?: Prisma.StringNullableFilter<"users"> | string | null
 }
 
 export type usersOrderByWithRelationInput = {
@@ -224,6 +240,8 @@ export type usersOrderByWithRelationInput = {
   email?: Prisma.SortOrder
   password?: Prisma.SortOrder
   address?: Prisma.SortOrder
+  otpcreated_at?: Prisma.SortOrderInput | Prisma.SortOrder
+  otp?: Prisma.SortOrderInput | Prisma.SortOrder
 }
 
 export type usersWhereUniqueInput = Prisma.AtLeast<{
@@ -235,6 +253,8 @@ export type usersWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"users"> | string
   password?: Prisma.StringFilter<"users"> | string
   address?: Prisma.StringFilter<"users"> | string
+  otpcreated_at?: Prisma.DateTimeNullableFilter<"users"> | Date | string | null
+  otp?: Prisma.StringNullableFilter<"users"> | string | null
 }, "id" | "email">
 
 export type usersOrderByWithAggregationInput = {
@@ -243,6 +263,8 @@ export type usersOrderByWithAggregationInput = {
   email?: Prisma.SortOrder
   password?: Prisma.SortOrder
   address?: Prisma.SortOrder
+  otpcreated_at?: Prisma.SortOrderInput | Prisma.SortOrder
+  otp?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.usersCountOrderByAggregateInput
   _avg?: Prisma.usersAvgOrderByAggregateInput
   _max?: Prisma.usersMaxOrderByAggregateInput
@@ -259,6 +281,8 @@ export type usersScalarWhereWithAggregatesInput = {
   email?: Prisma.StringWithAggregatesFilter<"users"> | string
   password?: Prisma.StringWithAggregatesFilter<"users"> | string
   address?: Prisma.StringWithAggregatesFilter<"users"> | string
+  otpcreated_at?: Prisma.DateTimeNullableWithAggregatesFilter<"users"> | Date | string | null
+  otp?: Prisma.StringNullableWithAggregatesFilter<"users"> | string | null
 }
 
 export type usersCreateInput = {
@@ -266,6 +290,8 @@ export type usersCreateInput = {
   email: string
   password: string
   address: string
+  otpcreated_at?: Date | string | null
+  otp?: string | null
 }
 
 export type usersUncheckedCreateInput = {
@@ -274,6 +300,8 @@ export type usersUncheckedCreateInput = {
   email: string
   password: string
   address: string
+  otpcreated_at?: Date | string | null
+  otp?: string | null
 }
 
 export type usersUpdateInput = {
@@ -281,6 +309,8 @@ export type usersUpdateInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
+  otpcreated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  otp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type usersUncheckedUpdateInput = {
@@ -289,6 +319,8 @@ export type usersUncheckedUpdateInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
+  otpcreated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  otp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type usersCreateManyInput = {
@@ -297,6 +329,8 @@ export type usersCreateManyInput = {
   email: string
   password: string
   address: string
+  otpcreated_at?: Date | string | null
+  otp?: string | null
 }
 
 export type usersUpdateManyMutationInput = {
@@ -304,6 +338,8 @@ export type usersUpdateManyMutationInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
+  otpcreated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  otp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type usersUncheckedUpdateManyInput = {
@@ -312,6 +348,8 @@ export type usersUncheckedUpdateManyInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   password?: Prisma.StringFieldUpdateOperationsInput | string
   address?: Prisma.StringFieldUpdateOperationsInput | string
+  otpcreated_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  otp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type usersCountOrderByAggregateInput = {
@@ -320,6 +358,8 @@ export type usersCountOrderByAggregateInput = {
   email?: Prisma.SortOrder
   password?: Prisma.SortOrder
   address?: Prisma.SortOrder
+  otpcreated_at?: Prisma.SortOrder
+  otp?: Prisma.SortOrder
 }
 
 export type usersAvgOrderByAggregateInput = {
@@ -332,6 +372,8 @@ export type usersMaxOrderByAggregateInput = {
   email?: Prisma.SortOrder
   password?: Prisma.SortOrder
   address?: Prisma.SortOrder
+  otpcreated_at?: Prisma.SortOrder
+  otp?: Prisma.SortOrder
 }
 
 export type usersMinOrderByAggregateInput = {
@@ -340,6 +382,8 @@ export type usersMinOrderByAggregateInput = {
   email?: Prisma.SortOrder
   password?: Prisma.SortOrder
   address?: Prisma.SortOrder
+  otpcreated_at?: Prisma.SortOrder
+  otp?: Prisma.SortOrder
 }
 
 export type usersSumOrderByAggregateInput = {
@@ -348,6 +392,14 @@ export type usersSumOrderByAggregateInput = {
 
 export type StringFieldUpdateOperationsInput = {
   set?: string
+}
+
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
+}
+
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
 }
 
 export type IntFieldUpdateOperationsInput = {
@@ -366,6 +418,8 @@ export type usersSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   email?: boolean
   password?: boolean
   address?: boolean
+  otpcreated_at?: boolean
+  otp?: boolean
 }, ExtArgs["result"]["users"]>
 
 export type usersSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -374,6 +428,8 @@ export type usersSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   email?: boolean
   password?: boolean
   address?: boolean
+  otpcreated_at?: boolean
+  otp?: boolean
 }, ExtArgs["result"]["users"]>
 
 export type usersSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -382,6 +438,8 @@ export type usersSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   email?: boolean
   password?: boolean
   address?: boolean
+  otpcreated_at?: boolean
+  otp?: boolean
 }, ExtArgs["result"]["users"]>
 
 export type usersSelectScalar = {
@@ -390,9 +448,11 @@ export type usersSelectScalar = {
   email?: boolean
   password?: boolean
   address?: boolean
+  otpcreated_at?: boolean
+  otp?: boolean
 }
 
-export type usersOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "password" | "address", ExtArgs["result"]["users"]>
+export type usersOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "password" | "address" | "otpcreated_at" | "otp", ExtArgs["result"]["users"]>
 
 export type $usersPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "users"
@@ -403,6 +463,8 @@ export type $usersPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     email: string
     password: string
     address: string
+    otpcreated_at: Date | null
+    otp: string | null
   }, ExtArgs["result"]["users"]>
   composites: {}
 }
@@ -831,6 +893,8 @@ export interface usersFieldRefs {
   readonly email: Prisma.FieldRef<"users", 'String'>
   readonly password: Prisma.FieldRef<"users", 'String'>
   readonly address: Prisma.FieldRef<"users", 'String'>
+  readonly otpcreated_at: Prisma.FieldRef<"users", 'DateTime'>
+  readonly otp: Prisma.FieldRef<"users", 'String'>
 }
     
 
